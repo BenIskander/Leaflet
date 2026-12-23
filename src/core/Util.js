@@ -70,9 +70,13 @@ export function throttle(fn, time, context) {
  */
 export function wrapNum(num, range, includeMax) {
 	const max = range[1],
-	min = range[0],
-	d = max - min;
-	return num === max && includeMax ? num : ((num - min) % d + d) % d + min;
+	min = range[0];
+
+	// Avoid rounding an in-range value across the boundary.
+	if ((num >= min && num < max) || (num === max && includeMax)) { return num; }
+
+	const d = max - min;
+	return ((num - min) % d + d) % d + min;
 }
 
 /**

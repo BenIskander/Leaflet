@@ -38,6 +38,19 @@ describe('Util', () => {
 		});
 	});
 
+	describe('#wrapNum', () => {
+		it('preserves a longitude just below the upper limit', () => {
+			const lng = 179.99999999999997;
+			expect(Util.wrapNum(lng, [-180, 180], true)).to.equal(lng);
+		});
+
+		it('includes the upper limit only when requested', () => {
+			expect(Util.wrapNum(180, [-180, 180])).to.equal(-180);
+			expect(Util.wrapNum(180, [-180, 180], true)).to.equal(180);
+			expect(Util.wrapNum(540, [-180, 180], true)).to.equal(-180);
+		});
+	});
+
 	describe('#formatNum', () => {
 		it('formats numbers with a given precision', () => {
 			expect(Util.formatNum(13.12325555, 3)).to.eql(13.123);
